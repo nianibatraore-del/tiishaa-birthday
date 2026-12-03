@@ -32,6 +32,13 @@ section{padding:76px 7%}.intro{text-align:center;max-width:700px;margin:auto}.in
 .countdown div{position:relative;box-shadow:0 0 18px #c5a47733,inset 0 0 12px #c5a4771f;animation:glow 2.6s ease-in-out infinite alternate}
 @keyframes shine{to{background-position:-250% 0}}@keyframes glow{to{box-shadow:0 0 26px #f4c7d455,inset 0 0 16px #c5a47744}}
 @media(prefers-reduced-motion:reduce){.hero em,.countdown b,.countdown div{animation:none}}
+.countdown.done{flex-direction:column;align-items:center;gap:4px;animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+.countdown.done span{display:block;margin:0;border:0;padding:0;box-shadow:none}
+.countdown.done .hb,.countdown.done .hb-name{font:400 clamp(40px,11vw,84px)/1 Georgia,serif;letter-spacing:-1px;text-transform:none;background:linear-gradient(100deg,#c5a477 0%,#f7e3b5 18%,#c5a477 34%,#f4c7d4 50%,#c5a477 66%,#fff1c9 82%,#c5a477 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.countdown.done .hb-name{font-style:italic}
+.countdown.done .hb-sub{margin-top:14px;font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--cream)}
+.hero.party{background:radial-gradient(ellipse at 50% 35%,#8a3550 0%,#3a1f28 40%,#171316 78%)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .footer{text-align:center;padding:35px 20px;border-top:1px solid #ffffff20;color:#a99b95;font:10px Arial,sans-serif;letter-spacing:2px}.footer strong{color:var(--gold);font-weight:normal}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:17px 5%;font-size:9px}.section-head{display:block}.section-head p{margin-top:8px}.filters{flex-wrap:nowrap;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin;scrollbar-color:var(--gold) #2a2225}.filter{flex:0 0 auto;white-space:nowrap}}
 @media(max-width:460px){.grid{gap:9px}.visual{height:auto;aspect-ratio:1/1;min-height:125px}.card-body{padding:12px}.card h3{font-size:16px;line-height:1.2}.note{font-size:10px;line-height:1.45}.category{font-size:8px;letter-spacing:1.4px}section{padding:52px 5%}.hero{min-height:70vh;padding:65px 16px}.top span:last-child{letter-spacing:1px}}
@@ -228,8 +235,8 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
  const cat=btn.dataset.cat;
  document.querySelectorAll('.card').forEach(card=>card.style.display=(cat==='all'||card.dataset.cat===cat||(cat==='small'&&card.dataset.small))?'flex':'none');
 }));
-{const T=Date.parse('2026-12-21T00:00:00Z'),el=document.getElementById('countdown'),p=n=>String(n).padStart(2,'0');
-function tick(){const ms=T-Date.now();if(ms<=0){el.className='countdown done';el.textContent='Happy Birthday, Tiishaa ♡';clearInterval(iv);return}
+{const T=location.hash==='#apercu'?Date.now()+5000:Date.parse('2026-12-21T00:00:00Z'),el=document.getElementById('countdown'),p=n=>String(n).padStart(2,'0');
+function tick(){const ms=T-Date.now();if(ms<=0){el.className='countdown done';el.innerHTML='<span class="hb">Happy Birthday</span><span class="hb-name">Tiishaa ♡</span><span class="hb-sub">It\'s my day, baby.</span>';document.querySelector('.hero').classList.add('party');clearInterval(iv);window.dispatchEvent(new Event('party'));return}
 const t=Math.floor(ms/1000);document.getElementById('cd-d').textContent=Math.floor(t/86400);document.getElementById('cd-h').textContent=p(Math.floor(t%86400/3600));document.getElementById('cd-m').textContent=p(Math.floor(t%3600/60));document.getElementById('cd-s').textContent=p(t%60)}
 const iv=setInterval(tick,1000);tick();}
 {const c=document.getElementById('glitter'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,P=[];
@@ -237,6 +244,9 @@ const C=['#c5a477','#f7e3b5','#fff1c9','#f4c7d4','#e8a0b5','#ffffff'];
 function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);const n=Math.min(220,Math.round(W*H/3200));P=Array.from({length:n},()=>mk(true))}
 function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:Math.random()*2.6+.7,v:Math.random()*.5+.15,w:Math.random()*Math.PI*2,c:C[Math.random()*C.length|0],s:Math.random()<.25}}
 function star(p,a){x.globalAlpha=a;x.fillStyle=p.c;if(p.s){const r=p.r*2.4;x.beginPath();x.moveTo(p.x,p.y-r);x.quadraticCurveTo(p.x,p.y,p.x+r,p.y);x.quadraticCurveTo(p.x,p.y,p.x,p.y+r);x.quadraticCurveTo(p.x,p.y,p.x-r,p.y);x.quadraticCurveTo(p.x,p.y,p.x,p.y-r);x.fill()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
-function draw(){x.clearRect(0,0,W,H);for(const p of P){p.w+=.05;const a=.35+.65*Math.abs(Math.sin(p.w));if(!R){p.y+=p.v;p.x+=Math.sin(p.w*.6)*.3;if(p.y>H+10)Object.assign(p,mk(false))}star(p,a)}x.globalAlpha=1;if(!R)requestAnimationFrame(draw)}
+let party=false;const K=['#c5a477','#f7e3b5','#f4c7d4','#e8a0b5','#511d2c','#ffffff','#d4af37'];
+function boom(){const cx=W/2,cy=H*.42;for(let i=0;i<180;i++){const a=Math.random()*Math.PI*2,sp=Math.random()*7+2;P.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,r:Math.random()*3+1.5,w:Math.random()*6,c:K[Math.random()*K.length|0],q:true,life:1})}}
+addEventListener('party',()=>{party=true;boom();setTimeout(boom,900);setInterval(()=>{if(P.length<500)for(let i=0;i<6;i++)P.push({x:Math.random()*W,y:-10,vx:(Math.random()-.5)*1.2,vy:Math.random()*2+1.5,r:Math.random()*3+1.5,w:Math.random()*6,c:K[Math.random()*K.length|0],q:true,life:1})},120)});
+function draw(){x.clearRect(0,0,W,H);P=P.filter(p=>!p.q||p.y<H+20);for(const p of P){if(p.q){p.vy+=.12;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.w+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.w);x.fillStyle=p.c;x.globalAlpha=.95;x.fillRect(-p.r,-p.r*.5,p.r*2.2,p.r*1.1);x.restore();continue}p.w+=.05;const a=.35+.65*Math.abs(Math.sin(p.w));if(!R){p.y+=p.v;p.x+=Math.sin(p.w*.6)*.3;if(p.y>H+10)Object.assign(p,mk(false))}star(p,a)}x.globalAlpha=1;if(!R)requestAnimationFrame(draw)}
 const ro=new ResizeObserver(()=>{size();if(R)draw()});ro.observe(c);size();draw();}
 </script></body></html>
